@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apoorwa Sachan — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #11111b;
+      --surface: #1a1a29;
+      --border: #29293d;
+      --text: #f4f4f8;
+      --muted: #b8b8cc;
+      --accent-blue: #6bc5f8;
+      --accent-purple: #cf59e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 36px 20px 64px;
+    }
+
+    .toolbar {
+      max-width: 880px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-blue);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6bc5f8, #8000ff);
+      border-color: transparent;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .sheet {
+      max-width: 880px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(26, 26, 41, 0.95), rgba(19, 19, 32, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 44px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .contact-row a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    .contact-row a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      margin-bottom: 24px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-family: 'Fira Code', monospace;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-purple);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .entry {
+      margin-bottom: 16px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      font-size: 15.5px;
+      color: var(--text);
+    }
+
+    .entry-stack {
+      font-family: 'Fira Code', monospace;
+      font-size: 12.5px;
+      color: var(--accent-blue);
+      font-weight: 400;
+    }
+
+    .entry-meta {
+      font-family: 'Fira Code', monospace;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .entry-sub {
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    ul {
+      margin-top: 8px;
+      padding-left: 20px;
+      color: #dadbe8;
+      font-size: 14px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    .skills-list {
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: #dadbe8;
+    }
+
+    .skills-list strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .sheet {
+        padding: 26px 20px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .sheet {
+        background: #ffffff;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      h1 {
+        -webkit-text-fill-color: #111111;
+        color: #111111;
+      }
+      h2 {
+        color: #111111;
+        border-color: #cccccc;
+      }
+      .entry-title, .skills-list strong {
+        color: #111111;
+      }
+      .entry-stack, .contact-row a {
+        color: #222222;
+      }
+      .contact-row, .entry-meta, .entry-sub, ul, .skills-list {
+        color: #333333;
+      }
+      header, h2 {
+        border-color: #cccccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="index.html">← Back to Portfolio</a>
+    <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <h1>Apoorwa Sachan</h1>
+      <div class="contact-row">
+        <span>+91 7355682325</span>
+        <span>•</span>
+        <span>Gurugram, Haryana</span>
+        <span>•</span>
+        <a href="mailto:apoorwasachan@gmail.com">apoorwasachan@gmail.com</a>
+        <span>•</span>
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        <span>•</span>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <span>•</span>
+        <a href="https://leetcode.com/" target="_blank" rel="noopener">LeetCode</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Dr. Ambedkar Institute of Technology for Handicapped, Kanpur</div>
+          <div class="entry-meta">2022 – 2026</div>
+        </div>
+        <div class="entry-head">
+          <div class="entry-sub">B.Tech, Computer Science and Engineering</div>
+          <div class="entry-meta">CGPA: 8.3</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Global Next Consulting India Private Limited (GNCIPL) — Full Stack Developer Intern</div>
+          <div class="entry-meta">July 2025 – Aug 2025</div>
+        </div>
+        <ul>
+          <li>Developed and integrated full-stack web features using React, Node.js, Express, and MongoDB to support scalable applications.</li>
+          <li>Built and optimized responsive web interfaces, ensuring seamless user experience and accessibility across devices.</li>
+          <li>Improved application performance by streamlining database queries and minimizing API response time. Collaborated with developers on code reviews, Git version control, and deployment best practices.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Voice Controlled Code Editor <span class="entry-stack">| React.js, JavaScript (ES6+), Web Speech API, Groq API, CSS3</span></div>
+          <div class="entry-meta">Mar 2026</div>
+        </div>
+        <ul>
+          <li>Developed a voice-controlled multi-file code editor using the Web Speech API for real-time speech-to-code transcription and hands-free programming.</li>
+          <li>Integrated Groq API for AI-powered code generation, debugging assistance, and intelligent coding support to improve development efficiency.</li>
+          <li>Built a responsive and user-friendly interface with multi-file editing support, enhancing accessibility, productivity, and overall user experience.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Customer Relationship Management (CRM) System <span class="entry-stack">| React.js, Node.js, Express.js, MongoDB, JWT</span></div>
+          <div class="entry-meta">July 2025</div>
+        </div>
+        <ul>
+          <li>Designed and developed a scalable full-stack CRM application to manage clients and track sales pipelines, improving operational efficiency and customer strategies.</li>
+          <li>Engineered secure JWT authentication, interactive dashboards, and dynamic lead tracking for real-time insights and data-driven decisions.</li>
+          <li>Utilized RESTful APIs, Chakra UI, Git/GitHub, and Postman for efficient development, testing, and deployment.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">E-Health Appointment System <span class="entry-stack">| React.js, Node.js, MongoDB, Tailwind CSS, RESTful APIs</span></div>
+          <div class="entry-meta">July 2025</div>
+        </div>
+        <ul>
+          <li>Designed and developed secure backend APIs for an online healthcare platform, enabling patient registration, doctor management, and appointment scheduling with robust authentication.</li>
+          <li>Implemented JWT-based security protocols to ensure safe access control while maintaining seamless communication between frontend and database layers.</li>
+          <li>Utilized RESTful APIs, Mongoose for efficient database modeling, and Postman for thorough testing to deliver reliable and high-performance backend services.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skills-list">
+        <div><strong>Programming Languages:</strong> Java, SQL, JavaScript, C/C++, Python</div>
+        <div><strong>Technologies / Frameworks:</strong> HTML, CSS, JavaScript, React.js, Node.js, Express.js, Redux, Django, MongoDB, MySQL, RESTful APIs</div>
+        <div><strong>Tools &amp; Platforms:</strong> Git, VS Code, Postman, GitHub, IntelliJ, MongoDB Compass, MongoDB Atlas, Jupyter Notebook</div>
+        <div><strong>CS Fundamentals:</strong> Data Structures &amp; Algorithms, Object-Oriented Programming, Computer Networks, Database Management System, Operating Systems</div>
+        <div><strong>Soft Skills:</strong> Communication, Teamwork, Problem Solving, Adaptability, Time Management, Leadership, Critical Thinking, Collaboration</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications &amp; Achievements</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">TCS CodeVita Season XIII — TCS</div>
+          <div class="entry-meta">2024</div>
+        </div>
+        <div class="entry-sub">Participated in the national-level coding competition and secured an All India Rank of 4431 among thousands of participants.</div>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Cloud Computing — NPTEL</div>
+          <div class="entry-meta">April 2024</div>
+        </div>
+        <div class="entry-sub">Successfully completed NPTEL certification with a score of 78 percent.</div>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">1st Place, College Hackathon — AITD</div>
+          <div class="entry-meta">September 2023</div>
+        </div>
+        <div class="entry-sub">Won an internal hackathon conducted by our college for innovative healthcare solutions.</div>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Java Programming — Great Learning (GL Academy)</div>
+          <div class="entry-meta">July 2023</div>
+        </div>
+        <div class="entry-sub">Earned programming certificate, developing foundational coding and problem-solving skills.</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
